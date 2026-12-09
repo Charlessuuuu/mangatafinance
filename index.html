@@ -16,25 +16,47 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-  html, body { margin: 0; height: 100%; background: #0a0a0b; overflow: hidden; }
-  /* Black strip behind the iPhone status bar (matches the app's black header);
-     light grey under the home bar (matches the app's background). */
+  /* Everything on this page is pinned (position: fixed), so the shell itself never scrolls or bounces;
+     only the app inside it scrolls. */
+  html, body { margin: 0; height: 100%; background: #0a0a0b; overscroll-behavior: none; }
+  /* Black strip behind the iPhone status bar (matches the app's black header).
+     The app runs from below the status bar to the very bottom edge; it keeps its buttons clear of the home bar.
+     The script below fixes the height on iPhone home-screen apps, where "100%" comes out one status bar short. */
   .top { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #0a0a0b; }
-  .bottom { position: fixed; bottom: 0; left: 0; right: 0; height: env(safe-area-inset-bottom); background: #f2f2f4; }
-  iframe { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom);
-           width: 100%; height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border: 0; background: #0a0a0b; }
-  .loading { position: fixed; inset: 0; z-index: 2; background: #000; display: flex; align-items: center; justify-content: center; color: #fff;
+  iframe { position: fixed; left: 0; top: env(safe-area-inset-top); width: 100%;
+           height: calc(100% - env(safe-area-inset-top)); border: 0; background: #0a0a0b; }
+  .probeTop { position: fixed; top: 0; height: env(safe-area-inset-top); width: 0; visibility: hidden; }
+  .probe { position: fixed; bottom: 0; height: env(safe-area-inset-bottom); width: 0; visibility: hidden; }
+  .loading { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; background: #000; display: flex; align-items: center; justify-content: center; color: #fff;
              font: 800 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .32em; }
 </style>
 </head>
 <body>
 <div class="loading" id="loading"><img src="icon-512.png" alt="Mangata" width="160" height="160"></div>
 <div class="top"></div>
+<div class="probeTop" id="probeTop"></div>
+<div class="probe" id="probe"></div>
 <iframe id="app" title="Mangata Finance" allow="clipboard-write"
-  src="https://script.google.com/macros/s/AKfycbwtUzsH5v0yHmx4F2NDjmDT-XSrhvSr3akDqacFhD7wbQu8GHdgwh7mwOXEmVY3c5XQAw/exec"
-  onload="document.getElementById('loading').style.display='none'"></iframe>
-<div class="bottom"></div>
+  onload="if (this.src) document.getElementById('loading').style.display='none'"></iframe>
 <script>
+  function inset(id) { return Math.round(document.getElementById(id).getBoundingClientRect().height) || 0; }
+
+  // iPhone home-screen app: size everything from the real screen height, so the app reaches the bottom edge.
+  function fit() {
+    if (!navigator.standalone) return;               // normal browser: the CSS sizes are already right
+    var full = Math.max(screen.width, screen.height); // the app is used upright
+    if (window.innerWidth > window.innerHeight) return;
+    if (full <= window.innerHeight) return;          // no gap on this phone: leave it
+    document.getElementById('app').style.height = (full - inset('probeTop')) + 'px';
+    document.getElementById('loading').style.height = full + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  // Measure the iPhone home bar and tell the app, so it can fill the screen without hiding buttons under it.
+  var sb = inset('probe');
+  document.getElementById('app').src =
+    'https://script.google.com/macros/s/AKfycbwtUzsH5v0yHmx4F2NDjmDT-XSrhvSr3akDqacFhD7wbQu8GHdgwh7mwOXEmVY3c5XQAw/exec?sb=' + sb;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>

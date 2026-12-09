@@ -10,21 +10,21 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mangata">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#0e1626">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
   /* The shell itself never scrolls or bounces; only the app inside it scrolls. */
-  html, body { margin: 0; height: 100%; background: #0a0a0b; overflow: hidden; overscroll-behavior: none; }
-  /* Black strip behind the iPhone status bar (matches the app's black header).
+  html, body { margin: 0; height: 100%; background: #0e1626; overflow: hidden; overscroll-behavior: none; }
+  /* Navy strip behind the iPhone status bar (matches the app's night-blue header).
      The app fills the page down to its bottom edge and keeps its buttons clear of the home bar.
      On some iPhones a home-screen page ends above the bottom of the screen; that strip shows the page
-     background, which the app keeps the same colour as its own bottom (black PIN screen, grey app). */
-  .top { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #0a0a0b; }
+     background, which the app keeps the same colour as its own bottom (navy PIN screen, light app). */
+  .top { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #0e1626; }
   iframe { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top); bottom: 0;
-           width: 100%; height: calc(100% - env(safe-area-inset-top)); border: 0; background: #0a0a0b; }
+           width: 100%; height: calc(100% - env(safe-area-inset-top)); border: 0; background: #0e1626; }
   .probe { position: fixed; bottom: 0; height: env(safe-area-inset-bottom); width: 0; visibility: hidden; }
   .loading { position: fixed; inset: 0; z-index: 2; background: #000; display: flex; align-items: center; justify-content: center; color: #fff;
              font: 800 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .32em; }
